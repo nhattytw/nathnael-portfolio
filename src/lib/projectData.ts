@@ -17,7 +17,8 @@ export type ProjectCategory =
   | "internal" // Internal tool (may have an open-source version)
   | "freelance"
   | "academic"
-  | "assessment";
+  | "assessment"
+  | "personal"; // My own product
 
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   founding: "Founding Engineer",
@@ -28,6 +29,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   freelance: "Freelance",
   academic: "Academic · Graduation Project",
   assessment: "Technical Assessment",
+  personal: "Personal Project",
 };
 
 /**
@@ -82,6 +84,10 @@ export interface Project {
   period?: string;
   status: string;
   liveUrl?: string;
+  /** Text the live site's <title> must contain; a parked or for-sale domain won't, so it isn't shown as live. */
+  liveMatch?: string;
+  /** Status shown while the live site is down, instead of "Delivered". */
+  offlineStatus?: string;
   githubUrl?: string;
   /** Label for the GitHub button, e.g. when the repo is an open-source version. */
   githubLabel?: string;
@@ -128,6 +134,7 @@ export const projectData: Project[] = [
     period: "2026 – Present",
     status: "Live",
     liveUrl: "https://ceo-web-project-v1-app.vercel.app/",
+    liveMatch: "CEO Web Project",
     headline: "3 of 7 modules owned",
     featured: true,
     caseStudy: {
@@ -253,6 +260,91 @@ export const projectData: Project[] = [
     },
   },
   {
+    id: "dantel-creatives",
+    title: "Dantel Creatives",
+    subtitle: "Talent, Designer & Booking Platform",
+    kind: "Agency platform",
+    description:
+      "A full-stack platform for a creative agency in Addis Ababa. Visitors browse published models and talent, designers' pieces and past runways, campaigns and shoots, then request talent or clothing for their dates through a booking wizard. Staff work in role-based areas: admins run applications, requests, bookings and the roster, registrars add talent, and invited designers manage their own pieces. I built all of it on my own, from the database to the interface.",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Supabase Auth",
+      "Tailwind CSS",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+      "sharp",
+      "Vitest",
+      "GitHub Actions",
+      "Vercel",
+    ],
+    highlights: [
+      "Booking wizard that checks talent availability against confirmed bookings, and checks again for clashes on submit",
+      "Allowed status changes for requests, bookings, applications and pieces, checked before every database write",
+      "Private photo storage served through a CDN-cached proxy that only shows published work and is purged on unpublish",
+      "Invite-only designer accounts with hashed, single-use, expiring tokens",
+      "Row-level security on all 27 tables, with personal details kept out of every public view",
+      "81 unit tests, with CI running lint, type checks, tests, build and a secret scan",
+    ],
+    category: "freelance",
+    client: "Dantel Creatives",
+    period: "Jul 2026 – Oct 2026",
+    status: "Live",
+    liveUrl: "https://dantelcreatives.com",
+    liveMatch: "Dantel Creatives",
+    headline: "Built solo · 81 tests",
+    featured: true,
+    caseStudy: {
+      role: "Sole engineer, freelance",
+      scope: "Design, frontend, backend, database, deployment",
+      summary: {
+        role: "Freelance and solo. I built the whole platform, from the database and access rules to the public site and staff tools.",
+        outcome:
+          "Live for an Addis Ababa creative agency, taking booking requests from clients and running its roster, designers and bookings.",
+      },
+      problem:
+        "Dantel Creatives needed one place to show its models, talent and designers' work, take booking requests from clients, and run applications, bookings and the roster behind the scenes.",
+      problemDetail:
+        "Clients ask for talent on specific dates, so the system had to know who was already booked. Talent records hold personal details, so public pages could only ever see what was meant to be public.",
+      visualCaption: {
+        title: "From browsing to booking",
+        body: "Visitors browse published talent and pieces and send a request for their dates. The server checks it again for clashes, and admins review it into confirmed bookings.",
+      },
+      decisions: [
+        {
+          title: "Status rules before every write",
+          body: "Requests, bookings, applications, designer pieces and experiences each have a map of allowed status changes. A change that isn't allowed is refused before anything reaches the database.",
+        },
+        {
+          title: "Bookings that don't clash",
+          body: "One generated date column gives every overlap query the same definition of a booking's window. When a request comes in, the server checks again that the chosen talent and pieces are still published and that no one is already booked, and names any clash.",
+        },
+        {
+          title: "Private photos, cached publicly",
+          body: "Uploads are rotated, stripped of metadata, resized and saved as WebP, then kept in a private bucket. Public pages load them through a proxy that only serves published work, cached on the CDN and purged when something is unpublished.",
+        },
+        {
+          title: "Invite-only designer accounts",
+          body: "Invites are random tokens stored only as hashes, with an expiry. Each one can be claimed once, atomically, and issuing a new invite revokes the old ones.",
+        },
+        {
+          title: "Personal details stay private",
+          body: "All 27 tables have row-level security, and public pages read only from views that leave personal details out.",
+        },
+      ],
+      metrics: [
+        { value: "27", label: "tables, all with row-level security" },
+        { value: "59", label: "server actions" },
+        { value: "81", label: "unit tests, run in CI" },
+        { value: "Live", label: "on Vercel" },
+      ],
+    },
+  },
+  {
     id: "yenecart",
     title: "YeneCart",
     subtitle: "Multi-tenant E-commerce SaaS",
@@ -276,8 +368,8 @@ export const projectData: Project[] = [
       "Zod",
     ],
     highlights: [
-      "Serves 300+ daily active users with integrated subscription payments",
-      "Achieved 99.7% uptime with Docker containers load-balanced by Nginx",
+      "Served 300+ daily active users with integrated subscription payments while I ran it",
+      "Kept 99.7% uptime with Docker containers load-balanced by Nginx",
       "Designed a multi-tenant MongoDB schema with tenant isolation",
       "Integrated ArifPay for recurring billing, webhooks, and failure handling",
     ],
@@ -285,15 +377,16 @@ export const projectData: Project[] = [
     company: "Baro Technologies",
     status: "Production",
     liveUrl: "https://yenecart.com",
-    headline: "300+ daily users · 99.7% uptime",
-    featured: true,
+    liveMatch: "YeneCart",
+    offlineStatus: "Launched",
+    headline: "300+ daily users · 99.7% uptime while I ran it",
     caseStudy: {
       role: "Full ownership, concept to launch",
       scope: "Architecture, build, infrastructure, payments",
       summary: {
         role: "Full ownership from concept to launch, across the product lifecycle.",
         outcome:
-          "300+ daily active users, 99.7% uptime, recurring billing through ArifPay.",
+          "Served 300+ daily active users at 99.7% uptime while I ran it at Baro, with recurring billing through ArifPay.",
       },
       problem:
         "Baro Technologies wanted its own multi-tenant e-commerce SaaS, taken from concept to launch.",
@@ -316,9 +409,91 @@ export const projectData: Project[] = [
         },
       ],
       metrics: [
-        { value: "300+", label: "daily active users" },
-        { value: "99.7%", label: "uptime" },
+        { value: "300+", label: "daily active users while I ran it" },
+        { value: "99.7%", label: "uptime while I ran it" },
         { value: "2", label: "load-balanced app containers" },
+      ],
+    },
+  },
+  {
+    id: "shewittie",
+    title: "Shewittie Restaurant Management System",
+    subtitle: "Multi-tenant Restaurant & Café SaaS",
+    kind: "SaaS",
+    description:
+      "A subscription SaaS for Ethiopian restaurants and cafés that I'm building on my own. It covers the customer QR menu, waiter tablets with PIN sign-in, kitchen, bar and cashier screens, fiscal-style receipts, stock tracking and end-of-day waiter cash settlement. Many businesses share one database, and each request is matched to its business by subdomain or custom domain. It hasn't launched yet and has no customers.",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Supabase Realtime",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
+      "Playwright",
+      "PGlite",
+      "Docker",
+      "Nginx",
+      "GitHub Actions",
+    ],
+    highlights: [
+      "Every browser request goes through one server gateway, with an allowlist generated from the database schema",
+      "Each request's business is worked out on the server from its domain, never trusted from the browser",
+      "Waiter tablets paired with hashed device tokens, and PINs that lock after 5 wrong tries",
+      "Order prices recalculated in the database, so a forged price from the browser is ignored",
+      "Plan limits enforced by database triggers, with whole modules switched off per plan",
+      "Also adapted into a white-label edition for a single café, sharing about 98% of the code",
+    ],
+    category: "personal",
+    period: "Feb 2026 – Present",
+    status: "Pre-launch",
+    caseStudy: {
+      role: "Sole engineer and product owner",
+      scope: "Product, database, backend, frontend, deployment",
+      summary: {
+        role: "Built alone, from the data model and security rules to every screen.",
+        outcome:
+          "Pre-launch, with no customers yet. Covered by 803 database tests and 112 unit and end-to-end tests.",
+      },
+      problem:
+        "I wanted one system an Ethiopian restaurant or café could run its menu, orders, kitchen, cashier, stock and waiter cash on, sold to many businesses on subscription plans.",
+      problemDetail:
+        "Many businesses share one database, so no request can be trusted to say which business it belongs to. Waiters use shared tablets instead of personal accounts, and totals have to hold up even if someone tampers with the browser.",
+      visualCaption: {
+        title: "One gateway in front of the database",
+        body: "The browser never talks to the database directly. Every request passes a schema-generated allowlist, gets its business from the domain, and still goes through row-level security.",
+      },
+      decisions: [
+        {
+          title: "A gateway generated from the schema",
+          body: "A type generator reads the migrations and writes out the tables and functions the browser may call. The gateway checks every request against that list, rate-limits sign-in and PIN calls, and forwards the user's own token so row-level security still decides.",
+        },
+        {
+          title: "The business comes from the domain",
+          body: "The server works out the business from the subdomain or custom domain and passes it on. The database uses it as the default on every tenant column, so new rows land in the right business automatically.",
+        },
+        {
+          title: "Waiters without accounts",
+          body: "Each tablet is paired with a secret token stored only as a hash. Waiters sign in with a hashed PIN that locks for 5 minutes after 5 wrong tries, and each device gets its own private live-update channel.",
+          detail:
+            "The wrong-try counter lives in a Postgres sequence, because sequence updates survive the rollback that rejects a wrong PIN.",
+        },
+        {
+          title: "Money that can't be tampered with",
+          body: "A database trigger recalculates each order line's price from the menu, so a forged price is ignored. Orders are voided with a reason, never deleted, and receipts handle VAT added or included on 58mm and 80mm paper.",
+        },
+        {
+          title: "Plans enforced twice",
+          body: "Database triggers refuse data beyond a plan's limits and switch features when a business changes plan, and modules a plan doesn't include return 404 in the app.",
+        },
+      ],
+      metrics: [
+        { value: "803", label: "database tests, none failing" },
+        { value: "112", label: "unit and end-to-end tests" },
+        { value: "42", label: "tables, with 74 security policies" },
+        { value: "98%", label: "code shared with the café edition" },
       ],
     },
   },
@@ -347,6 +522,7 @@ export const projectData: Project[] = [
     client: "Shibeshi Law Firm",
     status: "Live",
     liveUrl: "https://shibeshilawfirm.com",
+    liveMatch: "Shibeshi Law Firm",
   },
   {
     id: "fm-coffee-import",
@@ -373,6 +549,7 @@ export const projectData: Project[] = [
     company: "Baro Technologies",
     status: "Live",
     liveUrl: "https://fmcoffeeimport.com",
+    liveMatch: "FM Coffee",
   },
   {
     id: "moddi-coffee",
@@ -398,6 +575,7 @@ export const projectData: Project[] = [
     company: "Baro Technologies",
     status: "Live",
     liveUrl: "https://moddicoffee.com",
+    liveMatch: "Moddi Coffee",
   },
   {
     id: "wabi-laws",
@@ -427,6 +605,7 @@ export const projectData: Project[] = [
     company: "Baro Technologies",
     status: "Live",
     liveUrl: "https://wabilaws.com",
+    liveMatch: "Wabi",
   },
   {
     id: "dose",
@@ -706,6 +885,7 @@ export const projectData: Project[] = [
     category: "assessment",
     status: "Live",
     liveUrl: "https://flex-living-assessment.vercel.app/",
+    liveMatch: "Flex Living",
   },
   {
     id: "integrated-project-management",

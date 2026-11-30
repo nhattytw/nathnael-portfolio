@@ -3,7 +3,7 @@ import { FeaturedWork } from "@/components/site/featured-work";
 import { ContactBand, Container, PageHeader, SectionHeading } from "@/components/site/primitives";
 import { ProjectList } from "@/components/site/project-list";
 import { projectData } from "@/lib/projectData";
-import { isReferenceLive, isSiteReachable } from "@/lib/utils";
+import { isReferenceLive, projectLiveCheck } from "@/lib/utils";
 
 export const revalidate = 900; // Revalidate every 15 minutes
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Work" };
 export default function ProjectsPage() {
   // Live checks stream in per project, so a slow site never blocks the page.
   const liveChecks = Object.fromEntries(
-    projectData.map((p) => [p.id, p.liveUrl ? isSiteReachable(p.liveUrl) : Promise.resolve(false)])
+    projectData.map((p) => [p.id, projectLiveCheck(p)])
   );
   // External write-ups show only while they still exist and match the project.
   const referenceChecks = Object.fromEntries(

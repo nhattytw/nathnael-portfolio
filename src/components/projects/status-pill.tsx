@@ -24,14 +24,14 @@ function Status({ project, isLive, className }: StatusPillProps) {
     );
   }
   if (project.liveUrl) {
-    // A site that doesn't answer is shown as delivered rather than live.
+    // A site that's down, or no longer shows the project, isn't called live.
     return live ? (
       <span className={cn(base, "text-live", className)}>
         <span className="live-dot" /> {project.status}
       </span>
     ) : (
       <span className={cn(base, "text-muted-foreground", className)}>
-        <PackageCheck className="h-3.5 w-3.5" /> Delivered
+        <PackageCheck className="h-3.5 w-3.5" /> {project.offlineStatus ?? "Delivered"}
       </span>
     );
   }

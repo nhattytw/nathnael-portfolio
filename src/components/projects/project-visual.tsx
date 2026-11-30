@@ -169,6 +169,29 @@ function YeneCartVisual() {
   );
 }
 
+function DantelVisual() {
+  const box = "flex-1 rounded-lg border border-line bg-background px-1 py-2 text-center";
+  return (
+    <div className="grid w-full max-w-[300px] gap-2 font-mono text-[11px]">
+      <div className="flex gap-2">
+        <span className={box}>Public site</span>
+        <span className={box}>Request wizard</span>
+      </div>
+      <div className="flex justify-center">
+        <span className="w-full rounded-lg border border-primary bg-primary py-2 text-center text-primary-foreground">
+          status rules · clash check
+        </span>
+      </div>
+      <div className="flex gap-2">
+        <span className={box}>Admin</span>
+        <span className={box}>Registrar</span>
+        <span className={box}>Designer</span>
+      </div>
+      <div className="rounded-lg border border-line bg-muted py-2 text-center">Supabase · row-level security</div>
+    </div>
+  );
+}
+
 /** A left-to-right pipeline; the highlighted step is the part I built. */
 function Flow({ steps, mine, note }: { steps: string[]; mine: number[]; note: string }) {
   return (
@@ -197,6 +220,7 @@ const TAGS: Record<string, string> = {
   "enterprise-erp": "modules · filled = mine",
   iimcs: "restricted access · no public link",
   yenecart: "production topology",
+  "dantel-creatives": "built solo · 3 staff roles",
 };
 
 /** The picture beside a featured project on /projects. */
@@ -206,6 +230,7 @@ export function ProjectRowVisual({ id }: { id: string }) {
       {id === "enterprise-erp" && <ErpVisual />}
       {id === "iimcs" && <IimcsVisual />}
       {id === "yenecart" && <YeneCartVisual />}
+      {id === "dantel-creatives" && <DantelVisual />}
       {TAGS[id] && (
         <span className="absolute bottom-2.5 left-3 font-mono text-[10.5px] tracking-wide text-muted-foreground">{TAGS[id]}</span>
       )}
@@ -226,6 +251,20 @@ export function CaseStudyVisual({ id, caption }: { id: string; caption: { title:
             steps={["Mobile check-in", "Location vs. site", "Express API · MongoDB", "WebSockets", "HR dashboard"]}
             mine={[1, 2, 3]}
             note="filled = my main backend work"
+          />
+        )}
+        {id === "dantel-creatives" && (
+          <Flow
+            steps={["Browse talent & pieces", "Request for dates", "Clash check", "Admin review", "Confirmed booking"]}
+            mine={[2, 3]}
+            note="all built by me · filled = checked against the status rules"
+          />
+        )}
+        {id === "shewittie" && (
+          <Flow
+            steps={["Browser", "Gateway · allowlist", "Business from domain", "Row-level security", "Postgres"]}
+            mine={[1, 2, 3]}
+            note="every request takes this path · filled = the guards"
           />
         )}
         {id === "gize" && (

@@ -4,7 +4,8 @@ import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { ArrowRight, Github, Globe, Plus } from "lucide-react";
+import { ArrowRight, Github, Plus } from "lucide-react";
+import { LiveLink } from "@/components/projects/live-link";
 import { ReferenceLink } from "@/components/projects/reference-link";
 import { StatusPill } from "@/components/projects/status-pill";
 import { ViewCertificateButton } from "@/components/view-certificate-button";
@@ -13,7 +14,6 @@ import { cn } from "@/lib/utils";
 
 const ALL = "all";
 const NO_CHECK = Promise.resolve(false);
-const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 function Filter({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -188,14 +188,12 @@ export function ProjectList({
                               </Link>
                             )}
                             {p.liveUrl && (
-                              <a
-                                href={p.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <LiveLink
+                                url={p.liveUrl}
+                                isLive={liveChecks[p.id] ?? NO_CHECK}
                                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-sm hover:border-foreground/40"
-                              >
-                                <Globe className="h-4 w-4" /> {host(p.liveUrl)}
-                              </a>
+                                iconClassName="h-4 w-4"
+                              />
                             )}
                             {p.githubUrl && (
                               <a

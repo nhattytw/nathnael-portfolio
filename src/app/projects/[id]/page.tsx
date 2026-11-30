@@ -2,15 +2,16 @@ import type React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { LiveLink } from "@/components/projects/live-link";
 import { CaseStudyVisual } from "@/components/projects/project-visual";
 import { ReferenceLink } from "@/components/projects/reference-link";
 import { StatusPill } from "@/components/projects/status-pill";
 import { ContactBand, Container } from "@/components/site/primitives";
 import { ViewCertificateButton } from "@/components/view-certificate-button";
 import { CATEGORY_LABELS, projectData } from "@/lib/projectData";
-import { isReferenceLive, isSiteReachable } from "@/lib/utils";
+import { isReferenceLive, projectLiveCheck } from "@/lib/utils";
 
 export const revalidate = 900;
 export const dynamicParams = false;
@@ -26,8 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const project = caseStudies.find((p) => p.id === id);
   return project ? { title: `${project.title} case study`, description: project.subtitle } : {};
 }
-
-const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 function Section({ id, index, title, children }: { id: string; index: number; title: string; children: React.ReactNode }) {
   return (
@@ -51,7 +50,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
   if (!project || !study) notFound();
 
   const next = caseStudies[(index + 1) % caseStudies.length];
-  const isLive = project.liveUrl ? isSiteReachable(project.liveUrl) : Promise.resolve(false);
+  const isLive = projectLiveCheck(project);
   const referenceLive = project.reference
     ? isReferenceLive(project.reference.href, project.reference.match)
     : Promise.resolve(false);
@@ -173,14 +172,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
           {(project.liveUrl || project.certificateId || project.reference) && (
             <div className="flex flex-wrap items-center gap-3">
               {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <LiveLink
+                  url={project.liveUrl}
+                  isLive={isLive}
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-sm hover:border-foreground/40"
-                >
-                  <Globe className="h-4 w-4" /> {host(project.liveUrl)}
-                </a>
+                  iconClassName="h-4 w-4"
+                />
               )}
               {project.reference && (
                 <ReferenceLink

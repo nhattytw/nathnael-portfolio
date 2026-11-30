@@ -15,7 +15,7 @@ import { StackMarquee } from "@/components/site/stack-marquee";
 import { Toolkit } from "@/components/site/toolkit";
 import { generalData } from "@/lib/generalData";
 import { projectData } from "@/lib/projectData";
-import { isSiteReachable } from "@/lib/utils";
+import { projectLiveCheck } from "@/lib/utils";
 
 export const revalidate = 900;
 
@@ -23,7 +23,7 @@ export default function HomePage() {
   const featured = projectData.filter((p) => p.featured);
   // Live checks stream in per project, so a slow site never blocks the page.
   const liveChecks = Object.fromEntries(
-    featured.map((p) => [p.id, p.liveUrl ? isSiteReachable(p.liveUrl) : Promise.resolve(false)])
+    featured.map((p) => [p.id, projectLiveCheck(p)])
   );
   const { availability } = generalData;
 

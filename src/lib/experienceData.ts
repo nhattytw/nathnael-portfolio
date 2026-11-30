@@ -104,7 +104,7 @@ export const experienceData: Company[] = [
         period: "05/2024 – 07/2026",
         achievements: [
           "Developed and deployed the Integrated Information Management and Communication System (IIMCS), a live member management platform for a regional public-sector organization in South West Ethiopia. Received a formal Certificate of Recognition for successful delivery.",
-          "Architected, developed, and deployed YeneCart, a multi-tenant SaaS platform, from concept to launch, taking full ownership of the product lifecycle with Next.js, TypeScript, and Node.js. It serves 300+ daily active users with integrated subscription payment processing.",
+          "Architected, developed, and deployed YeneCart, a multi-tenant SaaS platform, from concept to launch, taking full ownership of the product lifecycle with Next.js, TypeScript, and Node.js. It served 300+ daily active users with integrated subscription payment processing.",
           "Designed containerized multi-server infrastructure with Docker, with Nginx for reverse proxying and load balancing.",
           "Delivered high-performance client websites for various industries, converting high-fidelity Figma designs into responsive, production-ready code.",
           "Led a team of 4 developers on select projects in an Agile environment, facilitating code reviews, daily stand-ups, and architectural planning.",
