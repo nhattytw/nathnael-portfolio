@@ -288,7 +288,7 @@ export const projectData: Project[] = [
       "Private photo storage served through a CDN-cached proxy that only shows published work and is purged on unpublish",
       "Invite-only designer accounts with hashed, single-use, expiring tokens",
       "Row-level security on all 27 tables, with personal details kept out of every public view",
-      "81 unit tests, with CI running lint, type checks, tests, build and a secret scan",
+      "Tested with Vitest, with GitHub Actions running lint, type checks, tests, build and a secret scan",
     ],
     category: "freelance",
     client: "Dantel Creatives",
@@ -296,7 +296,7 @@ export const projectData: Project[] = [
     status: "Live",
     liveUrl: "https://dantelcreatives.com",
     liveMatch: "Dantel Creatives",
-    headline: "Built solo · 81 tests",
+    headline: "3 catalogs · 3 staff roles",
     featured: true,
     caseStudy: {
       role: "Sole engineer, freelance",
@@ -337,10 +337,9 @@ export const projectData: Project[] = [
         },
       ],
       metrics: [
-        { value: "27", label: "tables, all with row-level security" },
-        { value: "59", label: "server actions" },
-        { value: "81", label: "unit tests, run in CI" },
-        { value: "Live", label: "on Vercel" },
+        { value: "3", label: "catalogs: talent, designer pieces and past work" },
+        { value: "3", label: "staff roles: admin, registrar and invited designers" },
+        { value: "2", label: "ways to join online: as talent or as a designer" },
       ],
     },
   },
@@ -421,7 +420,7 @@ export const projectData: Project[] = [
     subtitle: "Multi-tenant Restaurant & Café SaaS",
     kind: "SaaS",
     description:
-      "A subscription SaaS for Ethiopian restaurants and cafés that I'm building on my own. It covers the customer QR menu, waiter tablets with PIN sign-in, kitchen, bar and cashier screens, fiscal-style receipts, stock tracking and end-of-day waiter cash settlement. Many businesses share one database, and each request is matched to its business by subdomain or custom domain. It hasn't launched yet and has no customers.",
+      "A subscription SaaS for Ethiopian restaurants and cafés that I'm building on my own. It covers the customer QR menu, waiter tablets with PIN sign-in, kitchen, bar and cashier screens, fiscal-style receipts, stock tracking and end-of-day waiter cash settlement. Many businesses share one database, and each request is matched to its business by subdomain or custom domain.",
     technologies: [
       "Next.js",
       "React.js",
@@ -444,7 +443,7 @@ export const projectData: Project[] = [
       "Waiter tablets paired with hashed device tokens, and PINs that lock after 5 wrong tries",
       "Order prices recalculated in the database, so a forged price from the browser is ignored",
       "Plan limits enforced by database triggers, with whole modules switched off per plan",
-      "Also adapted into a white-label edition for a single café, sharing about 98% of the code",
+      "Tested with Playwright for unit and end-to-end tests, and PGlite for database tests, all run in GitHub Actions",
     ],
     category: "personal",
     period: "Feb 2026 – Present",
@@ -455,7 +454,7 @@ export const projectData: Project[] = [
       summary: {
         role: "Built alone, from the data model and security rules to every screen.",
         outcome:
-          "Pre-launch, with no customers yet. Covered by 803 database tests and 112 unit and end-to-end tests.",
+          "Pre-launch. Every screen a restaurant runs on, from the QR menu to the cashier, in one platform.",
       },
       problem:
         "I wanted one system an Ethiopian restaurant or café could run its menu, orders, kitchen, cashier, stock and waiter cash on, sold to many businesses on subscription plans.",
@@ -490,10 +489,9 @@ export const projectData: Project[] = [
         },
       ],
       metrics: [
-        { value: "803", label: "database tests, none failing" },
-        { value: "112", label: "unit and end-to-end tests" },
-        { value: "42", label: "tables, with 74 security policies" },
-        { value: "98%", label: "code shared with the café edition" },
+        { value: "6", label: "screens, one per job: QR menu, waiter, kitchen, bar, cashier, admin" },
+        { value: "3", label: "subscription plans, with limits enforced in the database" },
+        { value: "Instant", label: "orders reach the kitchen and bar screens as they're placed" },
       ],
     },
   },
