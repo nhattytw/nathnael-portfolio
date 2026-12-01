@@ -13,6 +13,19 @@ import { CATEGORY_LABELS, type Project, type ProjectCategory } from "@/lib/proje
 import { cn } from "@/lib/utils";
 
 const ALL = "all";
+
+/** Short names so every filter fits on one line. */
+const FILTER_LABELS: Record<ProjectCategory, string> = {
+  founding: "Founding",
+  "public-sector": "Public Sector",
+  "in-house": "Company Product",
+  client: "Client",
+  internal: "Internal Tool",
+  freelance: "Freelance",
+  academic: "Academic",
+  assessment: "Assessment",
+  personal: "Personal",
+};
 const NO_CHECK = Promise.resolve(false);
 
 function Filter({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -22,7 +35,7 @@ function Filter({ active, onClick, children }: { active: boolean; onClick: () =>
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-3.5 py-1 text-sm transition-colors",
+        "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1 text-sm transition-colors",
         active ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"
       )}
     >
@@ -73,13 +86,17 @@ export function ProjectList({
 
   return (
     <div className="space-y-6">
-      <div role="group" aria-label="Filter by type" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter by type"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0"
+      >
         <Filter active={category === ALL} onClick={() => setCategory(ALL)}>
           All <span className="opacity-60">{projects.length}</span>
         </Filter>
         {categories.map((c) => (
           <Filter key={c} active={category === c} onClick={() => setCategory(c)}>
-            {CATEGORY_LABELS[c]}
+            {FILTER_LABELS[c]}
           </Filter>
         ))}
       </div>

@@ -23,9 +23,9 @@ export type ProjectCategory =
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   founding: "Founding Engineer",
   "public-sector": "Client · Public Sector",
-  "in-house": "In-house Product",
+  "in-house": "Company Product",
   client: "Client Work",
-  internal: "Internal Project",
+  internal: "Internal Tool",
   freelance: "Freelance",
   academic: "Academic · Graduation Project",
   assessment: "Technical Assessment",
