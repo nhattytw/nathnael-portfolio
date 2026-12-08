@@ -95,7 +95,7 @@ export function ResumeButton({ className }: { className?: string }) {
   return (
     <a
       href={generalData.resume.href}
-      download={generalData.resume.downloadName}
+      download
       className={cn(pillClass, "border border-border bg-card hover:border-foreground/40", className)}
     >
       <Download className="h-4 w-4" /> Résumé

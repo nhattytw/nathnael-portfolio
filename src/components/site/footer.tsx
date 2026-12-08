@@ -15,7 +15,7 @@ export function SiteFooter() {
     { href: `mailto:${contact.email}`, label: "Email" },
     { href: socials.linkedin, label: "LinkedIn" },
     { href: socials.github, label: "GitHub" },
-    { href: resume.href, label: "Résumé (PDF)" },
+    { href: resume.href, label: "Résumé (PDF)", download: true },
   ];
 
   return (
@@ -46,7 +46,11 @@ export function SiteFooter() {
               <li key={l.label}>
                 <a
                   href={l.href}
-                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...("download" in l
+                    ? { download: true }
+                    : l.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                   className="transition-colors hover:text-primary"
                 >
                   {l.label}

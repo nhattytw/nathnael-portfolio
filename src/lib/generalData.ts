@@ -170,8 +170,9 @@ export const generalData = {
   },
   project: "https://github.com/nhattytw/nathnael-portfolio",
   resume: {
-    href: "/file/Software Engineer Nathnael T. Woldekidan.pdf",
-    downloadName: "Nathnael_Tesfaye_Senior_Software_Engineer.pdf",
+    // Live export of the Google Doc: edits show up on the site without a redeploy.
+    // Google sends it as a download named after the doc's title.
+    href: "https://docs.google.com/document/d/1idRtxoizBzjRQPdhTBp6v2NG0cl7c5HDzmV8LgKn_T4/export?format=pdf",
   },
   impactMetrics: [
     { value: 5, suffix: "+", label: "Years Experience", source: "Since February 2021" },
