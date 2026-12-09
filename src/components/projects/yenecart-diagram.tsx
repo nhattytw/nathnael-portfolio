@@ -5,9 +5,9 @@ import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const NODES = [
-  { id: "clients", label: "Clients", x: 130, y: 12, title: "Clients", body: "Shoppers and store owners across tenants. 300+ daily active users." },
+  { id: "clients", label: "Clients", x: 130, y: 12, title: "Clients", body: "Shoppers and store owners across tenants. Grew from 100+ to 300+ daily users in six months." },
   { id: "nginx", label: "Nginx", x: 130, y: 86, title: "Nginx", body: "Reverse proxy that load-balances traffic across two app containers." },
-  { id: "arifpay", label: "ArifPay", x: 250, y: 86, title: "ArifPay", body: "Recurring subscription billing. Webhooks come back into the app, with payment-failure handling." },
+  { id: "arifpay", label: "ArifPay", x: 250, y: 86, title: "ArifPay", body: "Subscription payments. Callbacks come back into the app, with payment-failure handling." },
   { id: "app1", label: "App 1", x: 40, y: 160, title: "App container 1", body: "Next.js and Node.js in Docker. Two identical instances behind Nginx." },
   { id: "app2", label: "App 2", x: 220, y: 160, title: "App container 2", body: "Next.js and Node.js in Docker. Two identical instances behind Nginx." },
   { id: "mongo", label: "MongoDB", x: 40, y: 248, title: "MongoDB", body: "Multi-tenant schema with tenant isolation, in its own container." },

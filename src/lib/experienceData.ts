@@ -53,7 +53,7 @@ export const experienceData: Company[] = [
           "Founding engineer and stakeholder in a multi-module enterprise ERP platform built with Next.js, Supabase, and PostgreSQL, covering CRM, international trade management, fleet management, inventory, accounting/finance, HRM, and document signing.",
           "Owned the CRM, Inventory Management, and International Trade Management modules end-to-end, from data modeling and API design through frontend delivery.",
           "Contributed to the Fleet Management module in collaboration with a partner engineering team.",
-          "Designed cross-module data flows and shared API structures to keep modules interoperable within a single platform.",
+          "Built the shared editable, virtualized table engine that every module uses, and co-designed the cross-module data flows and shared API structures that keep modules interoperable.",
         ],
         skills: [
           "Next.js",
@@ -100,11 +100,11 @@ export const experienceData: Company[] = [
     period: "11/2023 – 07/2026",
     roles: [
       {
-        title: "Software Engineer",
+        title: "Senior Software Engineer",
         period: "05/2024 – 07/2026",
         achievements: [
           "Developed and deployed the Integrated Information Management and Communication System (IIMCS), a live member management platform for a regional public-sector organization in South West Ethiopia. Received a formal Certificate of Recognition for successful delivery.",
-          "Architected, developed, and deployed YeneCart, a multi-tenant SaaS platform, from concept to launch, taking full ownership of the product lifecycle with Next.js, TypeScript, and Node.js. It served 300+ daily active users with integrated subscription payment processing.",
+          "Architected, developed, and deployed YeneCart, a multi-tenant SaaS platform, from concept to launch, taking full ownership of the product lifecycle with Next.js, TypeScript, and Node.js. It grew from 100+ to 300+ daily users in its first six months, with integrated subscription payment processing.",
           "Designed containerized multi-server infrastructure with Docker, with Nginx for reverse proxying and load balancing.",
           "Delivered high-performance client websites for various industries, converting high-fidelity Figma designs into responsive, production-ready code.",
           "Led a team of 4 developers on select projects in an Agile environment, facilitating code reviews, daily stand-ups, and architectural planning.",
@@ -148,7 +148,7 @@ export const experienceData: Company[] = [
           "Acted as primary liaison between external clients and the internal technical team, gathering requirements and feature requests.",
           "Conducted initial requirements gathering to assess client readiness and technical fit.",
           "Managed the client onboarding lifecycle, including verification and profile compliance.",
-          "Transitioned into a full-time Software Engineer role within the company in May 2024.",
+          "Transitioned into a full-time Senior Software Engineer role within the company in May 2024.",
         ],
         skills: [
           "Proposal Writing",

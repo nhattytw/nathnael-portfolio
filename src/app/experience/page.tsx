@@ -22,7 +22,7 @@ export default function ExperiencePage() {
             Each role built <em className="text-primary">on the last</em>
           </>
         }
-        lead="From junior engineer to project lead at Ahaz, account executive to software engineer at Baro, and now founding engineer at Agentic Curve."
+        lead="From junior engineer to project lead at Ahaz, account executive to senior software engineer at Baro, and now founding engineer at Agentic Curve."
       />
       <Reveal className="pb-6">
         <ResumeButton />
