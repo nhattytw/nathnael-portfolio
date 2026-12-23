@@ -1,6 +1,7 @@
 import type React from "react";
 import { cn } from "@/lib/utils";
 import { YeneCartDiagram } from "@/components/projects/yenecart-diagram";
+import { ScrollBuild } from "@/components/motion/scroll-build";
 
 const ERP_MODULES: { label: string; tag?: "owned" | "partner" }[] = [
   { label: "CRM", tag: "owned" },
@@ -12,9 +13,21 @@ const ERP_MODULES: { label: string; tag?: "owned" | "partner" }[] = [
   { label: "Doc signing" },
 ];
 
-function Tile({ children, tag, className }: { children: React.ReactNode; tag?: "owned" | "partner"; className?: string }) {
+function Tile({
+  children,
+  tag,
+  className,
+  build,
+}: {
+  children: React.ReactNode;
+  tag?: "owned" | "partner";
+  className?: string;
+  /** Scroll-build step; see ScrollBuild. */
+  build?: number | "";
+}) {
   return (
     <span
+      data-build={build}
       className={cn(
         "flex min-w-0 items-center justify-center rounded-lg border px-2 py-3 text-center font-mono text-[11px] leading-tight",
         tag === "owned" && "border-primary bg-primary font-bold text-primary-foreground",
@@ -30,7 +43,7 @@ function Tile({ children, tag, className }: { children: React.ReactNode; tag?: "
 
 function Legend() {
   return (
-    <div className="flex flex-wrap justify-center gap-4 font-mono text-[11px] text-muted-foreground">
+    <div data-build="3" className="flex flex-wrap justify-center gap-4 font-mono text-[11px] text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">
         <i className="h-2.5 w-2.5 rounded-sm bg-primary" /> owned end to end
       </span>
@@ -45,12 +58,12 @@ function ErpVisual({ large }: { large?: boolean }) {
   if (!large) {
     return (
       <div className="grid w-full max-w-[300px] grid-cols-3 gap-2">
-        {ERP_MODULES.map((m) => (
-          <Tile key={m.label} tag={m.tag === "owned" ? "owned" : undefined}>
+        {ERP_MODULES.map((m, i) => (
+          <Tile key={m.label} tag={m.tag === "owned" ? "owned" : undefined} build={Math.floor(i / 3)}>
             {m.label}
           </Tile>
         ))}
-        <Tile>Shared API</Tile>
+        <Tile build={2}>Shared API</Tile>
       </div>
     );
   }
@@ -60,15 +73,15 @@ function ErpVisual({ large }: { large?: boolean }) {
         <span className="absolute -top-2.5 left-4 bg-card px-1.5 font-mono text-[11px] text-muted-foreground">monorepo</span>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-2">
           {ERP_MODULES.map((m) => (
-            <Tile key={m.label} tag={m.tag} className="py-3.5 text-xs">
+            <Tile key={m.label} tag={m.tag} className="py-3.5 text-xs" build={0}>
               {m.label}
             </Tile>
           ))}
         </div>
-        <div className="rounded-lg border border-line bg-background p-2.5 text-center font-mono text-xs">
+        <div data-build="1" className="rounded-lg border border-line bg-background p-2.5 text-center font-mono text-xs">
           shared API structures · cross-module data flows
         </div>
-        <div className="rounded-lg border border-line bg-muted p-2.5 text-center font-mono text-xs">Supabase · PostgreSQL</div>
+        <div data-build="2" className="rounded-lg border border-line bg-muted p-2.5 text-center font-mono text-xs">Supabase · PostgreSQL</div>
       </div>
       <Legend />
     </div>
@@ -110,7 +123,7 @@ function IimcsVisual({ large }: { large?: boolean }) {
       <div className="relative grid content-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-border p-4 pt-5">
         <span className="absolute -top-2.5 left-4 bg-card px-1.5 text-[11px] text-muted-foreground">jurisdiction</span>
         {IIMCS_LEVELS.map((level, i) => (
-          <span key={level} className="grid justify-items-center gap-1.5">
+          <span key={level} data-build="0" className="grid justify-items-center gap-1.5">
             {i > 0 && (
               <span className="text-muted-foreground" aria-hidden>
                 ↑
@@ -119,31 +132,35 @@ function IimcsVisual({ large }: { large?: boolean }) {
             <span className="w-full rounded-lg border border-line bg-background px-3 py-2 text-center">{level}</span>
           </span>
         ))}
-        <span className="mt-1 text-center text-[11px] text-primary">approvals escalate upward</span>
+        <span data-build="1" className="mt-1 text-center text-[11px] text-primary">approvals escalate upward</span>
       </div>
       <div className="grid content-start gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg border border-line bg-background px-3 py-2.5">Sign-in · session</span>
-          <span className="text-muted-foreground" aria-hidden>
+          <span data-build="2" className="rounded-lg border border-line bg-background px-3 py-2.5">
+            Sign-in · session
+          </span>
+          <span data-build="3" className="text-muted-foreground" aria-hidden>
             →
           </span>
-          <span className="flex-1 rounded-lg border border-primary bg-primary px-3 py-2.5 text-center text-primary-foreground">
+          <span data-build="3" className="flex-1 rounded-lg border border-primary bg-primary px-3 py-2.5 text-center text-primary-foreground">
             role · location · department · workflow
           </span>
         </div>
         <div className="relative grid grid-cols-[repeat(auto-fit,minmax(104px,1fr))] gap-2 rounded-2xl border-[1.5px] border-dashed border-border p-3 pt-4">
           <span className="absolute -top-2.5 left-4 bg-card px-1.5 text-[11px] text-muted-foreground">modules</span>
           {IIMCS_MODULES.map((m) => (
-            <Tile key={m} className="text-xs">
+            <Tile key={m} className="text-xs" build={4}>
               {m}
             </Tile>
           ))}
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
-          <span className="rounded-lg border border-line bg-background p-2.5 text-center">Express API · Zod validation</span>
-          <span className="rounded-lg border border-line bg-background p-2.5 text-center">node-cron · escalation, expiry</span>
+          <span data-build="5" className="rounded-lg border border-line bg-background p-2.5 text-center">
+            Express API · Zod validation
+          </span>
+          <span data-build="5" className="rounded-lg border border-line bg-background p-2.5 text-center">node-cron · escalation, expiry</span>
         </div>
-        <div className="rounded-lg border border-line bg-muted p-2.5 text-center">PostgreSQL · Prisma · encrypted fields</div>
+        <div data-build="6" className="rounded-lg border border-line bg-muted p-2.5 text-center">PostgreSQL · Prisma · encrypted fields</div>
       </div>
     </div>
   );
@@ -153,14 +170,14 @@ function YeneCartVisual() {
   const box = "flex-1 rounded-lg border border-line bg-background px-1 py-2 text-center";
   return (
     <div className="grid w-full max-w-[300px] gap-2 font-mono text-[11px]">
-      <div className="flex justify-center">
+      <div data-build="0" className="flex justify-center">
         <span className="w-1/2 rounded-lg border border-primary bg-primary py-2 text-center text-primary-foreground">Nginx</span>
       </div>
-      <div className="flex gap-2">
+      <div data-build="1" className="flex gap-2">
         <span className={box}>App 1</span>
         <span className={box}>App 2</span>
       </div>
-      <div className="flex gap-2">
+      <div data-build="2" className="flex gap-2">
         <span className={box}>MongoDB</span>
         <span className={box}>MinIO</span>
         <span className={box}>ArifPay</span>
@@ -173,21 +190,21 @@ function DantelVisual() {
   const box = "flex-1 rounded-lg border border-line bg-background px-1 py-2 text-center";
   return (
     <div className="grid w-full max-w-[300px] gap-2 font-mono text-[11px]">
-      <div className="flex gap-2">
+      <div data-build="0" className="flex gap-2">
         <span className={box}>Public site</span>
         <span className={box}>Request wizard</span>
       </div>
-      <div className="flex justify-center">
+      <div data-build="1" className="flex justify-center">
         <span className="w-full rounded-lg border border-primary bg-primary py-2 text-center text-primary-foreground">
           status rules · clash check
         </span>
       </div>
-      <div className="flex gap-2">
+      <div data-build="2" className="flex gap-2">
         <span className={box}>Admin</span>
         <span className={box}>Registrar</span>
         <span className={box}>Designer</span>
       </div>
-      <div className="rounded-lg border border-line bg-muted py-2 text-center">Supabase · row-level security</div>
+      <div data-build="3" className="rounded-lg border border-line bg-muted py-2 text-center">Supabase · row-level security</div>
     </div>
   );
 }
@@ -198,7 +215,7 @@ function Flow({ steps, mine, note }: { steps: string[]; mine: number[]; note: st
     <div className="grid w-full max-w-3xl justify-items-center gap-4 font-mono text-xs">
       <ol className="flex w-full flex-col items-stretch gap-2 sm:flex-row sm:items-center">
         {steps.map((step, i) => (
-          <li key={step} className="flex flex-1 flex-col items-center gap-2 sm:flex-row">
+          <li key={step} data-build="" className="flex flex-1 flex-col items-center gap-2 sm:flex-row">
             {i > 0 && (
               <span className="text-muted-foreground" aria-hidden>
                 <span className="sm:hidden">↓</span>
@@ -211,7 +228,9 @@ function Flow({ steps, mine, note }: { steps: string[]; mine: number[]; note: st
           </li>
         ))}
       </ol>
-      <span className="text-[11px] text-muted-foreground">{note}</span>
+      <span data-build="" className="text-[11px] text-muted-foreground">
+        {note}
+      </span>
     </div>
   );
 }
@@ -227,10 +246,12 @@ const TAGS: Record<string, string> = {
 export function ProjectRowVisual({ id }: { id: string }) {
   return (
     <>
-      {id === "enterprise-erp" && <ErpVisual />}
-      {id === "iimcs" && <IimcsVisual />}
-      {id === "yenecart" && <YeneCartVisual />}
-      {id === "dantel-creatives" && <DantelVisual />}
+      <ScrollBuild className="grid w-full place-items-center">
+        {id === "enterprise-erp" && <ErpVisual />}
+        {id === "iimcs" && <IimcsVisual />}
+        {id === "yenecart" && <YeneCartVisual />}
+        {id === "dantel-creatives" && <DantelVisual />}
+      </ScrollBuild>
       {TAGS[id] && (
         <span className="absolute bottom-2.5 left-3 font-mono text-[10.5px] tracking-wide text-muted-foreground">{TAGS[id]}</span>
       )}
@@ -243,7 +264,7 @@ export function CaseStudyVisual({ id, caption }: { id: string; caption: { title:
   if (id === "yenecart") return <YeneCartDiagram caption={caption} />;
   return (
     <figure className="m-0 overflow-hidden rounded-2xl border border-primary/40 bg-card">
-      <div className="grid min-h-60 place-items-center px-4 py-7">
+      <ScrollBuild className="grid min-h-60 place-items-center px-4 py-7">
         {id === "enterprise-erp" && <ErpVisual large />}
         {id === "iimcs" && <IimcsVisual large />}
         {id === "akile-hr" && (
@@ -274,7 +295,7 @@ export function CaseStudyVisual({ id, caption }: { id: string; caption: { title:
             note="fingerprint or face check-in · filled = built by me"
           />
         )}
-      </div>
+      </ScrollBuild>
       <figcaption className="border-t border-dashed border-border px-5 py-3.5 text-[15px]">
         <b className="block font-sans text-sm text-primary">{caption.title}</b>
         {caption.body}

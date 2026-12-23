@@ -1,40 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { generalData } from "@/lib/generalData";
 
 const ROLES = generalData.roles;
 
 /**
- * Types out each role, holds it, deletes it and moves to the next. The first
- * role renders in full on the server, and the loop only starts after mount.
+ * Holds each role, then scrambles it letter by letter into the next. The
+ * first role renders in full on the server; the loop only starts after mount
+ * and never runs for visitors who prefer reduced motion.
  */
 export function HeroRole() {
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState(ROLES[0]);
-  const [deleting, setDeleting] = useState(false);
-  // Null on the server, so the loop only runs in a browser that allows motion.
-  const enabled = useReducedMotion() === false;
+  const textRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    if (!enabled) return;
-    const word = ROLES[index];
-    const done = !deleting && text === word;
-    const cleared = deleting && text === "";
-    const delay = done ? 2200 : cleared ? 300 : deleting ? 30 : 65;
-
-    const timer = setTimeout(() => {
-      if (done) setDeleting(true);
-      else if (cleared) {
-        setDeleting(false);
-        setIndex((i) => (i + 1) % ROLES.length);
-      } else {
-        setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1));
-      }
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [text, deleting, index, enabled]);
+  useGSAP(() => {
+    if (ROLES.length < 2) return;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      const tl = gsap.timeline({ repeat: -1 });
+      ROLES.forEach((_, i) => {
+        tl.to(
+          textRef.current,
+          {
+            duration: 1.3,
+            ease: "none",
+            scrambleText: { text: ROLES[(i + 1) % ROLES.length], chars: "lowerCase", speed: 0.4 },
+          },
+          "+=2.2"
+        );
+      });
+    });
+  });
 
   return (
     <p className="flex items-center gap-3 font-mono text-sm" aria-label={ROLES.join(", ")}>
@@ -43,7 +40,7 @@ export function HeroRole() {
       </span>
       <span className="h-px w-6 bg-line" aria-hidden />
       <span aria-hidden className="text-foreground">
-        {text}
+        <span ref={textRef}>{ROLES[0]}</span>
         <span className="animate-caret ml-0.5 inline-block h-[1.1em] w-px translate-y-[0.2em] bg-primary" />
       </span>
     </p>
