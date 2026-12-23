@@ -70,7 +70,7 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", fontFamily: "Serif", fontSize: 96, lineHeight: 0.95, marginTop: 44 }}>
-          <span>I build multi-tenant backends people rely on&nbsp;</span>
+          <span>I build systems people rely on&nbsp;</span>
           <span style={{ color: PRIMARY, fontStyle: "italic" }}>day to day.</span>
         </div>
 

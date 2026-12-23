@@ -55,6 +55,8 @@ export interface CaseStudy {
   metrics: { value: string; label: string }[];
   /** What I'd do differently next time. */
   lessons?: string;
+  /** A quote from someone who used it, word for word. */
+  testimonial?: { quote: string; name: string; title: string; date: string };
 }
 
 /** Write-up hosted elsewhere, shown only while it's still there and still about this work. */
@@ -435,6 +437,13 @@ export const projectData: Project[] = [
         { value: "99.7%", label: "uptime from six months after launch to handoff" },
         { value: "2", label: "load-balanced app containers" },
       ],
+      testimonial: {
+        quote:
+          "Yene Cart has made managing our orders so much easier and more organized. It's streamlined our process, saved us time, and made the overall experience much better for our team and our customers.",
+        name: "Zelalem-Desta Mark",
+        title: "Owner, Azmud Bakehouse, a store on YeneCart",
+        date: "October 2025",
+      },
     },
   },
   {

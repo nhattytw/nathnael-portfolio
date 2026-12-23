@@ -54,7 +54,7 @@ export default function ContactPage() {
                 <li>{availability.roles.join(" · ")}</li>
                 {availability.workplaces.map((w) => (
                   <li key={w.label} className="text-muted-foreground">
-                    {w.label}, {w.detail}
+                    {w.label} · {w.detail}
                   </li>
                 ))}
               </ul>

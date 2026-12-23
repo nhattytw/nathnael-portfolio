@@ -131,6 +131,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
       ),
     });
   }
+  if (study.testimonial) {
+    const t = study.testimonial;
+    sections.push({
+      id: "testimonial",
+      title: "In their words",
+      body: (
+        <figure className="space-y-4">
+          <blockquote className="font-display text-3xl leading-tight tracking-tight">&ldquo;{t.quote}&rdquo;</blockquote>
+          <figcaption className="text-base text-muted-foreground">
+            <span className="font-semibold text-foreground">{t.name}</span>, {t.title} · {t.date}
+          </figcaption>
+        </figure>
+      ),
+    });
+  }
   if (study.lessons) sections.push({ id: "lessons", title: "Looking back", body: <p>{study.lessons}</p> });
 
   const facts = [

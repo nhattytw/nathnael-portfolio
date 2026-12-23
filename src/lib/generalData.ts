@@ -21,6 +21,16 @@ export interface Certification {
   summary?: string;
 }
 
+/** A recommendation quoted word for word from LinkedIn. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  title: string;
+  /** How they worked with Nathnael, as LinkedIn states it. */
+  relationship: string;
+  date: string;
+}
+
 export interface ImpactMetric {
   value: number;
   prefix?: string;
@@ -35,7 +45,7 @@ export interface Skill {
   detail: string;
   /** Key into the toolkit's icon map. */
   icon: string;
-  /** One of the 12 shown on the home page; the rest appear on the Experience page. */
+  /** One of the 13 shown on the home page; the rest appear on the Experience page. */
   core?: boolean;
 }
 
@@ -66,7 +76,7 @@ export const generalData = {
     "Python",
   ],
   /** One-line positioning used in the hero and terminal. */
-  tagline: "I build multi-tenant backends people rely on day to day.",
+  tagline: "I build systems people rely on day to day.",
   bio: "5+ years taking systems from idea to production: from HR systems with biometric and location-based check-in, to a live member management platform with 18 roles, to a multi-module enterprise ERP where I'm a founding engineer.",
   languages: ["English", "Amharic"],
   about: {
@@ -173,6 +183,34 @@ export const generalData = {
     github: "https://github.com/nhattytw",
   },
   project: "https://github.com/nhattytw/nathnael-portfolio",
+  recommendationsUrl: "https://www.linkedin.com/in/nathnael-woldekidan/details/recommendations/",
+  /** Excerpts from LinkedIn recommendations; the first is shown largest. */
+  testimonials: [
+    {
+      quote:
+        "Nathnael took full ownership of architecting and delivering our core SaaS platform. He didn't just build what was asked; he anticipated challenges, designed for scalability from the start, and implemented a resilient, high-availability infrastructure that became a foundation for our product.",
+      name: "Nazrawit M. Mekonnen",
+      title: "Operations Manager & Marketing Strategist",
+      relationship: "Managed Nathnael directly at Baro Technologies",
+      date: "December 2025",
+    },
+    {
+      quote:
+        "He explains his technical decisions well, making it easy for cross-departmental partners to understand and align.",
+      name: "Mistre Aklilu",
+      title: "Marketing Executive & Business Development Representative",
+      relationship: "Worked with Nathnael at Baro Technologies, on a different team",
+      date: "December 2025",
+    },
+    {
+      quote:
+        "On our projects, he didn't just complete his tasks; he thought about the bigger picture, asked smart questions, and often suggested better ways to approach the work.",
+      name: "Abraham Getachew",
+      title: "Freelance Database Administrator",
+      relationship: "Worked with Nathnael at Baro Technologies, on a different team",
+      date: "November 2025",
+    },
+  ] as Testimonial[],
   resume: {
     // Served from this site by app/cv/route.ts, which caches the Google Doc's PDF
     // export, so CV edits go live without a redeploy. The download keeps the doc's name.
@@ -190,7 +228,7 @@ export const generalData = {
     roles: ["Full-time", "Part-time", "Contract"],
     workplaces: [
       { label: "Remote", detail: "Worldwide" },
-      { label: "Hybrid / On-site", detail: "Addis Ababa, Ethiopia" },
+      { label: "Remote, Hybrid or On-site", detail: "Addis Ababa, Ethiopia" },
     ],
     interests: "Senior software and backend engineering roles, founding-team work, and freelance projects where a product needs to be built properly from scratch.",
   },
@@ -226,7 +264,7 @@ export const generalData = {
         { name: "React.js", core: true, detail: "Component Architecture", icon: "react" },
         { name: "Next.js", core: true, detail: "SSR, SSG & App Router", icon: "nextjs" },
         { name: "Vue.js", detail: "Reactive UI & Vite Builds", icon: "vue" },
-        { name: "Tailwind CSS", detail: "Design Tokens & Responsive UI", icon: "tailwind" },
+        { name: "Tailwind CSS", core: true, detail: "Design Tokens & Responsive UI", icon: "tailwind" },
         { name: "Material-UI", detail: "Component Library Theming", icon: "mui" },
         { name: "Shadcn/UI", detail: "Accessible UI Primitives", icon: "shadcn" },
       ],

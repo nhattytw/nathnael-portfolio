@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     url: BASE_URL,
     title: "Nathnael Tesfaye Woldekidan | Senior Software Engineer",
     description:
-      "I build multi-tenant backends people rely on day to day: an enterprise ERP, a member management platform, and a SaaS that served 300+ people daily.",
+      "I build systems people rely on day to day: an enterprise ERP, a member management platform, and a SaaS that served 300+ people daily.",
     siteName: "Nathnael Tesfaye",
   },
   robots: {

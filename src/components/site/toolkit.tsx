@@ -42,6 +42,7 @@ import {
   siTypescript,
   siVuedotjs,
 } from "simple-icons";
+import { IconBuild } from "@/components/motion/icon-build";
 import { Reveal } from "@/components/motion/reveal";
 import { generalData } from "@/lib/generalData";
 
@@ -129,20 +130,25 @@ export function Toolkit({ core = false }: { core?: boolean }) {
               <h3 className="text-xl font-semibold leading-snug">{group}</h3>
               <p className="mt-2 max-w-xs text-muted-foreground">{summary}</p>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {items.map((s) => (
-                <li
-                  key={s.name}
-                  className="flex items-center gap-4 rounded-xl border border-primary/40 bg-card px-4 py-3.5 transition-colors hover:border-primary"
-                >
-                  <SkillIcon name={s.icon} />
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold leading-snug">{s.name}</p>
-                    <p className="truncate text-sm text-muted-foreground">{s.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <IconBuild>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {items.map((s) => (
+                  <li
+                    key={s.name}
+                    data-skill
+                    className="flex items-center gap-4 rounded-xl border border-primary/40 bg-card px-4 py-3.5 transition-colors hover:border-primary"
+                  >
+                    <span data-skill-icon className="grid size-6 shrink-0 place-items-center">
+                      <SkillIcon name={s.icon} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold leading-snug">{s.name}</p>
+                      <p className="truncate text-sm text-muted-foreground">{s.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </IconBuild>
           </div>
         </Reveal>
       ))}

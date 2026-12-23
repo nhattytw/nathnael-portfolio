@@ -13,6 +13,7 @@ import {
   TextLink,
 } from "@/components/site/primitives";
 import { StackMarquee } from "@/components/site/stack-marquee";
+import { Testimonials } from "@/components/site/testimonials";
 import { Toolkit } from "@/components/site/toolkit";
 import { generalData } from "@/lib/generalData";
 import { projectData } from "@/lib/projectData";
@@ -47,10 +48,10 @@ export default function HomePage() {
           <div className="my-auto max-w-2xl space-y-6 py-16">
             <HeroRole />
             <h1 className="text-balance font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-              I build multi-tenant backends people rely on <em className="text-primary">day&nbsp;to&nbsp;day.</em>
+              I build systems people rely on <em className="text-primary">day&nbsp;to&nbsp;day.</em>
             </h1>
             <p className="max-w-lg text-lg text-muted-foreground">
-              I&apos;m Nathnael. For 5+ years I&apos;ve been taking backend-heavy systems from idea to production.
+              I&apos;m Nathnael. For 5+ years I&apos;ve been taking systems from idea to production, from the database to the interface.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <PrimaryButton href="#work" arrow="up-right" pulse>
@@ -110,10 +111,29 @@ export default function HomePage() {
         <ExperienceLedger />
       </Container>
 
+      {/* Recommendations */}
+      <Container className="pt-14">
+        <SectionHeading
+          index="03 / Recommendations"
+          title="What colleagues say"
+          aside={
+            <a
+              href={generalData.recommendationsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              All recommendations on LinkedIn ↗
+            </a>
+          }
+        />
+        <Testimonials />
+      </Container>
+
       {/* Toolkit */}
       <Container className="pt-14">
         <SectionHeading
-          index="03 / Toolkit"
+          index="04 / Toolkit"
           title="What I work with"
           aside={<TextLink href="/experience#toolkit">Full toolkit</TextLink>}
         />
@@ -128,7 +148,7 @@ export default function HomePage() {
               ))}
               {availability.workplaces.map((w) => (
                 <li key={w.label} className="text-muted-foreground">
-                  {w.label}, {w.detail}
+                  {w.label} · {w.detail}
                 </li>
               ))}
             </ul>
