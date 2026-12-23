@@ -41,6 +41,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVuedotjs,
+  siZod,
 } from "simple-icons";
 import { IconBuild } from "@/components/motion/icon-build";
 import { Reveal } from "@/components/motion/reveal";
@@ -72,6 +73,7 @@ const BRANDS: Record<string, { icon: SimpleIcon; ink?: boolean }> = {
   linux: { icon: siLinux, ink: true },
   git: { icon: siGit },
   postman: { icon: siPostman },
+  zod: { icon: siZod },
 };
 
 /** Skills without a brand mark use a line icon in the accent colour. */

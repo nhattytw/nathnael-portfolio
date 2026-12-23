@@ -254,6 +254,7 @@ export const generalData = {
         { name: "JWT", detail: "Stateless Auth", icon: "jwt" },
         { name: "Microservices", detail: "Separate Services", icon: "microservices" },
         { name: "Monorepos", detail: "Shared Code", icon: "monorepo" },
+        { name: "Zod", detail: "Schema Validation", icon: "zod" },
         { name: "Postman", detail: "API Testing", icon: "postman" },
       ],
     },
