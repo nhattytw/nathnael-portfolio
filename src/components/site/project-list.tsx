@@ -17,7 +17,6 @@ const ALL = "all";
 /** Short names so every filter fits on one line. */
 const FILTER_LABELS: Record<ProjectCategory, string> = {
   founding: "Founding",
-  "public-sector": "Public Sector",
   "in-house": "Company Product",
   client: "Client",
   internal: "Internal Tool",

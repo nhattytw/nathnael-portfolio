@@ -5,7 +5,7 @@ import { ContactBand, Container, PageHeader, SectionHeading } from "@/components
 import { ViewCertificateButton } from "@/components/view-certificate-button";
 import { generalData } from "@/lib/generalData";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
 
 export default function AboutPage() {
   const { about } = generalData;

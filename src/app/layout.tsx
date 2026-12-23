@@ -10,6 +10,7 @@ import { NavProgress } from "@/components/nav-progress";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { CustomCursor } from "@/components/site/custom-cursor";
+import { generalData } from "@/lib/generalData";
 import { SITE_URL } from "@/lib/site";
 
 // Interface and reading text
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     template: "%s | Nathnael Tesfaye",
   },
   description:
-    "Senior Software Engineer with 5+ years shipping production systems: founding engineer of a multi-module enterprise ERP, builder of a live public-sector platform, and the YeneCart SaaS. Node.js, Express.js, Next.js, PostgreSQL, and MongoDB.",
+    "Senior Software Engineer with 5+ years shipping production systems: founding engineer of a multi-module enterprise ERP, builder of a live member management platform with 18 roles, and the YeneCart SaaS. Node.js, Express.js, Next.js, PostgreSQL, and MongoDB.",
   keywords: [
     "Senior Software Engineer",
     "Senior Backend Engineer",
@@ -83,13 +84,27 @@ export const metadata: Metadata = {
     url: BASE_URL,
     title: "Nathnael Tesfaye Woldekidan | Senior Software Engineer",
     description:
-      "I build software that people rely on day to day: an enterprise ERP, a public-sector platform, and a SaaS that served 300+ people daily.",
+      "I build multi-tenant backends people rely on day to day: an enterprise ERP, a member management platform, and a SaaS that served 300+ people daily.",
     siteName: "Nathnael Tesfaye",
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+/** Describes Nathnael to search engines as a Person. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: generalData.name,
+  jobTitle: generalData.title,
+  url: BASE_URL,
+  image: `${SITE_URL}/opengraph-image`,
+  address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
+  sameAs: [generalData.socials.linkedin, generalData.socials.github],
+  knowsAbout: generalData.heroStack,
+  knowsLanguage: generalData.languages,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -101,13 +116,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
     >
       <body className="flex min-h-screen flex-col antialiased">
+        <script
+          type="application/ld+json"
+          // Escaped so no value can close the script tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+        >
+          Skip to content
+        </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <MotionProvider>
             <CertificateProvider>
               <NavProgress />
               <CustomCursor />
               <SiteHeader />
-              <main className="flex-1">{children}</main>
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
               <SiteFooter />
             </CertificateProvider>
           </MotionProvider>

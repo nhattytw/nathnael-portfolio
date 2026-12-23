@@ -3,6 +3,8 @@
  * Content, not code: excluded from the MIT license. See LICENSE.md.
  */
 
+import { deliveredProjectCount } from "@/lib/projectData";
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -33,6 +35,8 @@ export interface Skill {
   detail: string;
   /** Key into the toolkit's icon map. */
   icon: string;
+  /** One of the 12 shown on the home page; the rest appear on the Experience page. */
+  core?: boolean;
 }
 
 export interface SkillGroup {
@@ -62,8 +66,8 @@ export const generalData = {
     "Python",
   ],
   /** One-line positioning used in the hero and terminal. */
-  tagline: "I build software that people rely on day to day.",
-  bio: "5+ years taking systems from idea to production: from HR systems with biometric and location-based check-in, to a live public-sector platform, to a multi-module enterprise ERP where I'm a founding engineer.",
+  tagline: "I build multi-tenant backends people rely on day to day.",
+  bio: "5+ years taking systems from idea to production: from HR systems with biometric and location-based check-in, to a live member management platform with 18 roles, to a multi-module enterprise ERP where I'm a founding engineer.",
   languages: ["English", "Amharic"],
   about: {
     /** What drives me: first-person story for the About page. */
@@ -71,7 +75,7 @@ export const generalData = {
       {
         heading: "From idea to something people depend on",
         body: [
-          "What drives me most is taking something from an idea to a system real people depend on. At Baro Technologies I worked on IIMCS, a member management platform for a regional public-sector organization. I was involved from requirements gathering and the proposal through to deployment, and seeing it go live and actually get used is the most rewarding part of my career so far.",
+          "What drives me most is taking something from an idea to a system real people depend on. At Baro Technologies I worked on IIMCS, a member management platform for a regional political party office in South West Ethiopia. I was involved from requirements gathering and the proposal through to deployment, and seeing it go live and actually get used is the most rewarding part of my career so far.",
           "I have the same kind of ownership now as a founding engineer at Agentic Curve, where the CRM, inventory, and international trade modules are mine end to end, from how the data is modeled to what the user sees on screen.",
         ],
       },
@@ -170,14 +174,16 @@ export const generalData = {
   },
   project: "https://github.com/nhattytw/nathnael-portfolio",
   resume: {
-    // Live export of the Google Doc: edits show up on the site without a redeploy.
-    // Google sends it as a download named after the doc's title.
-    href: "https://docs.google.com/document/d/1idRtxoizBzjRQPdhTBp6v2NG0cl7c5HDzmV8LgKn_T4/export?format=pdf",
+    // Served from this site by app/cv/route.ts, which caches the Google Doc's PDF
+    // export, so CV edits go live without a redeploy. The download keeps the doc's name.
+    href: "/cv",
+    source: "https://docs.google.com/document/d/1idRtxoizBzjRQPdhTBp6v2NG0cl7c5HDzmV8LgKn_T4/export?format=pdf",
   },
   impactMetrics: [
     { value: 5, suffix: "+", label: "Years Experience", source: "Since February 2021" },
-    { value: 99, suffix: "%+", label: "Production Uptime", source: "IIMCS & client sites · Nginx" },
-    { value: 12, suffix: "+", label: "Projects Delivered", source: "Production, client, freelance & academic" },
+    { value: 99.7, suffix: "%", label: "YeneCart Uptime", source: "Six months after launch to handoff" },
+    // Counted from projectData, so a new project updates it.
+    { value: deliveredProjectCount, suffix: "+", label: "Projects Delivered", source: "Company, client & freelance work" },
     { value: 85, suffix: "%", label: "Bid Win Rate", source: "Technical proposals at Baro" },
   ] as ImpactMetric[],
   availability: {
@@ -193,7 +199,7 @@ export const generalData = {
       group: "Languages",
       summary: "Typed application code, scripting and data queries",
       items: [
-        { name: "TypeScript", detail: "Type-Safe Services & UI", icon: "typescript" },
+        { name: "TypeScript", core: true, detail: "Type-Safe Services & UI", icon: "typescript" },
         { name: "JavaScript", detail: "Modern ES6+ Ecosystem", icon: "javascript" },
         { name: "Python", detail: "Scripting & Automation", icon: "python" },
         { name: "SQL", detail: "Queries & Schema Design", icon: "sql" },
@@ -203,10 +209,10 @@ export const generalData = {
       group: "Backend & APIs",
       summary: "Services, real-time channels and API contracts",
       items: [
-        { name: "Node.js", detail: "Event-Driven Server Runtime", icon: "nodejs" },
-        { name: "Express.js", detail: "REST APIs & Middleware", icon: "express" },
+        { name: "Node.js", core: true, detail: "Event-Driven Server Runtime", icon: "nodejs" },
+        { name: "Express.js", core: true, detail: "REST APIs & Middleware", icon: "express" },
         { name: "RESTful APIs", detail: "Resource Design & Versioning", icon: "api" },
-        { name: "WebSockets", detail: "Real-Time Updates", icon: "websockets" },
+        { name: "WebSockets", core: true, detail: "Real-Time Updates", icon: "websockets" },
         { name: "JWT", detail: "Stateless Auth & Sessions", icon: "jwt" },
         { name: "Microservices", detail: "Independently Deployed Services", icon: "microservices" },
         { name: "Monorepos", detail: "Shared Code Across Apps", icon: "monorepo" },
@@ -217,8 +223,8 @@ export const generalData = {
       group: "Frontend",
       summary: "Client interfaces, server rendering and design systems",
       items: [
-        { name: "React.js", detail: "Component Architecture", icon: "react" },
-        { name: "Next.js", detail: "SSR, SSG & App Router", icon: "nextjs" },
+        { name: "React.js", core: true, detail: "Component Architecture", icon: "react" },
+        { name: "Next.js", core: true, detail: "SSR, SSG & App Router", icon: "nextjs" },
         { name: "Vue.js", detail: "Reactive UI & Vite Builds", icon: "vue" },
         { name: "Tailwind CSS", detail: "Design Tokens & Responsive UI", icon: "tailwind" },
         { name: "Material-UI", detail: "Component Library Theming", icon: "mui" },
@@ -229,21 +235,21 @@ export const generalData = {
       group: "Databases",
       summary: "Relational modelling, documents and query tuning",
       items: [
-        { name: "PostgreSQL", detail: "Indexing & Query Optimization", icon: "postgresql" },
-        { name: "MongoDB", detail: "Document Store & Aggregation", icon: "mongodb" },
+        { name: "PostgreSQL", core: true, detail: "Indexing & Query Optimization", icon: "postgresql" },
+        { name: "MongoDB", core: true, detail: "Document Store & Aggregation", icon: "mongodb" },
         { name: "MySQL", detail: "Relational Schemas & Joins", icon: "mysql" },
-        { name: "Supabase", detail: "Cloud Postgres & Auth", icon: "supabase" },
+        { name: "Supabase", core: true, detail: "Cloud Postgres & Auth", icon: "supabase" },
       ],
     },
     {
       group: "DevOps & Infrastructure",
       summary: "Containers, traffic and deployment pipelines",
       items: [
-        { name: "Docker", detail: "Containerized Services", icon: "docker" },
-        { name: "Nginx", detail: "Reverse Proxy & Web Server", icon: "nginx" },
+        { name: "Docker", core: true, detail: "Containerized Services", icon: "docker" },
+        { name: "Nginx", core: true, detail: "Reverse Proxy & Web Server", icon: "nginx" },
         { name: "Load Balancing", detail: "Spreading Traffic Across Instances", icon: "loadbalancing" },
         { name: "Linux", detail: "Production Server OS", icon: "linux" },
-        { name: "CI/CD", detail: "Automated Build & Deploy", icon: "cicd" },
+        { name: "CI/CD", core: true, detail: "Automated Build & Deploy", icon: "cicd" },
         { name: "Git / GitHub", detail: "Version Control & Reviews", icon: "git" },
       ],
     },

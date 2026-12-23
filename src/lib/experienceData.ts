@@ -41,7 +41,7 @@ export interface Company {
 export const experienceData: Company[] = [
   {
     company: "Agentic Curve",
-    note: "US-based startup",
+    note: "US-based startup · Joined while finishing IIMCS delivery at Baro",
     location: "United States · Remote",
     workType: "Full-time · Remote",
     period: "01/2026 – Present",
@@ -96,14 +96,23 @@ export const experienceData: Company[] = [
   {
     company: "Baro Technologies",
     location: "Burien, WA, USA (Remote) & Addis Ababa, Ethiopia (On-site)",
-    workType: "Full-time · Hybrid",
+    workType: "Full-time, then reduced hours · Hybrid",
     period: "11/2023 – 07/2026",
     roles: [
       {
-        title: "Senior Software Engineer",
-        period: "05/2024 – 07/2026",
+        title: "Senior Software Engineer, IIMCS handover",
+        period: "05/2026 – 07/2026",
+        employment: "Reduced hours",
         achievements: [
-          "Developed and deployed the Integrated Information Management and Communication System (IIMCS), a live member management platform for a regional public-sector organization in South West Ethiopia. Received a formal Certificate of Recognition for successful delivery.",
+          "Supported IIMCS after its delivery in May 2026 and handed it over, working reduced hours alongside Agentic Curve.",
+        ],
+        skills: ["Handover", "Support"],
+      },
+      {
+        title: "Senior Software Engineer",
+        period: "05/2024 – 05/2026",
+        achievements: [
+          "Developed and deployed the Integrated Information Management and Communication System (IIMCS), a live member management platform for a regional political party office in South West Ethiopia. Received a formal Certificate of Recognition for successful delivery.",
           "Architected, developed, and deployed YeneCart, a multi-tenant SaaS platform, from concept to launch, taking full ownership of the product lifecycle with Next.js, TypeScript, and Node.js. It grew from 100+ to 300+ daily users in its first six months, with integrated subscription payment processing.",
           "Designed containerized multi-server infrastructure with Docker, with Nginx for reverse proxying and load balancing.",
           "Delivered high-performance client websites for various industries, converting high-fidelity Figma designs into responsive, production-ready code.",
@@ -136,7 +145,7 @@ export const experienceData: Company[] = [
         ],
         metrics: [
           { value: 300, suffix: "+", label: "YeneCart daily users" },
-          { value: 99, suffix: "%+", label: "Uptime across deployed systems" },
+          { value: 99.7, suffix: "%", label: "YeneCart uptime" },
           { value: 4, label: "Developers led" },
         ],
       },

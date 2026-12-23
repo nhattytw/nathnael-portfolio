@@ -25,7 +25,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const project = caseStudies.find((p) => p.id === id);
-  return project ? { title: `${project.title} case study`, description: project.subtitle } : {};
+  return project
+    ? { title: `${project.title} case study`, description: project.subtitle, alternates: { canonical: `/projects/${project.id}` } }
+    : {};
 }
 
 function Section({ id, index, title, children }: { id: string; index: number; title: string; children: React.ReactNode }) {
@@ -165,7 +167,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
             <div>
               <dt className="label">Status</dt>
               <dd className="mt-1.5">
-                <StatusPill project={project} isLive={isLive} />
+                {/* Wraps on phones, where the cell is half the screen wide. */}
+                <StatusPill project={project} isLive={isLive} className="whitespace-normal" />
               </dd>
             </div>
           </dl>

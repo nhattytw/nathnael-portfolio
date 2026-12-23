@@ -3,14 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ReferenceLink } from "@/components/projects/reference-link";
-import { ContactBand, Container, PageHeader, ResumeButton } from "@/components/site/primitives";
+import { ContactBand, Container, PageHeader, ResumeButton, SectionHeading } from "@/components/site/primitives";
+import { Toolkit } from "@/components/site/toolkit";
 import { experienceData } from "@/lib/experienceData";
 import { projectsById } from "@/lib/projectData";
 import { isReferenceLive } from "@/lib/utils";
 
 export const revalidate = 900;
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = { title: "Experience", alternates: { canonical: "/experience" } };
 
 export default function ExperiencePage() {
   return (
@@ -128,6 +129,13 @@ export default function ExperiencePage() {
           </section>
         ))}
       </div>
+
+      <section id="toolkit" className="scroll-mt-20 pt-12">
+        <SectionHeading index="Toolkit" title="Everything I work with" />
+        <div className="pt-4">
+          <Toolkit />
+        </div>
+      </section>
 
       <div className="pt-12">
         <ContactBand />

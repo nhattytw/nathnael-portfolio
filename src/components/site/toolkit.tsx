@@ -112,11 +112,17 @@ function SkillIcon({ name }: { name: string }) {
   return <Icon aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.75} />;
 }
 
-/** Skill groups as rows: the group on the left, its tools as cards on the right. */
-export function Toolkit() {
+/**
+ * Skill groups as rows: the group on the left, its tools as cards on the right.
+ * With `core`, only the core skills and the groups that have one are shown.
+ */
+export function Toolkit({ core = false }: { core?: boolean }) {
+  const groups = generalData.skills
+    .map((g) => ({ ...g, items: core ? g.items.filter((s) => s.core) : g.items }))
+    .filter((g) => g.items.length > 0);
   return (
     <div className="divide-y divide-border">
-      {generalData.skills.map(({ group, summary, items }) => (
+      {groups.map(({ group, summary, items }) => (
         <Reveal key={group} y={16}>
           <div className="grid gap-5 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
             <div>

@@ -12,11 +12,11 @@ interface StatusPillProps {
   className?: string;
 }
 
-const base = "inline-flex items-center gap-2 font-mono text-xs whitespace-nowrap";
+const base = "inline-flex items-center gap-2 font-mono text-xs whitespace-nowrap [&>svg]:shrink-0";
 
 function Status({ project, isLive, className }: StatusPillProps) {
   const live = use(isLive);
-  if (project.category === "public-sector") {
+  if (project.restricted) {
     return (
       <span className={cn(base, "text-live", className)}>
         <ShieldCheck className="h-3.5 w-3.5" /> {project.status}

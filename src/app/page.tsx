@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { ExperienceLedger } from "@/components/site/experience-ledger";
 import { FeaturedWork } from "@/components/site/featured-work";
@@ -18,6 +19,8 @@ import { projectData } from "@/lib/projectData";
 import { projectLiveCheck } from "@/lib/utils";
 
 export const revalidate = 900;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const featured = projectData.filter((p) => p.featured);
@@ -44,7 +47,7 @@ export default function HomePage() {
           <div className="my-auto max-w-2xl space-y-6 py-16">
             <HeroRole />
             <h1 className="text-balance font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
-              I build software people rely on <em className="text-primary">day&nbsp;to&nbsp;day.</em>
+              I build multi-tenant backends people rely on <em className="text-primary">day&nbsp;to&nbsp;day.</em>
             </h1>
             <p className="max-w-lg text-lg text-muted-foreground">
               I&apos;m Nathnael. For 5+ years I&apos;ve been taking backend-heavy systems from idea to production.
@@ -109,9 +112,13 @@ export default function HomePage() {
 
       {/* Toolkit */}
       <Container className="pt-14">
-        <SectionHeading index="03 / Toolkit" title="What I work with" />
+        <SectionHeading
+          index="03 / Toolkit"
+          title="What I work with"
+          aside={<TextLink href="/experience#toolkit">Full toolkit</TextLink>}
+        />
         <div className="pt-4">
-          <Toolkit />
+          <Toolkit core />
           {/* Under the skill groups, on its own row. */}
           <Reveal y={16} className="border-t border-border pt-6">
             <h3 className="label mb-3">Looking for</h3>

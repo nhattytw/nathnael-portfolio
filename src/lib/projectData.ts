@@ -11,7 +11,6 @@ export interface ProjectMedia {
 /** How a project may be shared, which decides its badge and links. */
 export type ProjectCategory =
   | "founding" // Built as founding engineer, public link
-  | "public-sector" // Client, restricted access, no link
   | "in-house" // Company's own product in production
   | "client" // Client work
   | "internal" // Internal tool (may have an open-source version)
@@ -22,7 +21,6 @@ export type ProjectCategory =
 
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   founding: "Founding Engineer",
-  "public-sector": "Client · Public Sector",
   "in-house": "Company Product",
   client: "Client Work",
   internal: "Internal Tool",
@@ -99,6 +97,8 @@ export interface Project {
   headline?: string;
   /** Shown first and wider on the projects page. */
   featured?: boolean;
+  /** Live, but only for authorized users, so it has no public link. */
+  restricted?: boolean;
   /** Certificate (generalData certificateId) shown via the protected viewer. */
   certificateId?: string;
   /** Featured projects with a write-up get their own page at /projects/[id]. */
@@ -112,7 +112,7 @@ export const projectData: Project[] = [
     subtitle: "Multi-module ERP for a US-based startup",
     kind: "ERP",
     description:
-      "A multi-module enterprise ERP covering CRM, international trade, fleet, inventory, accounting/finance, HRM, and document signing, built as a monorepo on Next.js, Supabase, and PostgreSQL. I own the CRM, Inventory, and International Trade modules end-to-end.",
+      "A multi-module enterprise ERP covering CRM, international trade, fleet, inventory, accounting/finance, HRM, and document signing, built as a monorepo on Next.js, Supabase, and PostgreSQL. I own the CRM, Inventory, and International Trade modules end-to-end. CEO AI, the name on its login page, is part of the same platform.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -141,8 +141,8 @@ export const projectData: Project[] = [
     ],
     category: "founding",
     company: "Agentic Curve",
-    period: "Feb 2026 – Present",
-    status: "Live",
+    period: "Jan 2026 – Present",
+    status: "Live · Login required",
     liveUrl: "https://ceo-web-project-v1-app.vercel.app/",
     liveMatch: "CEO Web Project",
     headline: "3 of 7 modules owned",
@@ -190,9 +190,9 @@ export const projectData: Project[] = [
     id: "iimcs",
     title: "IIMCS",
     subtitle: "Integrated Information Management & Communication System",
-    kind: "Public-sector platform",
+    kind: "Member management platform",
     description:
-      "A live membership and internal-operations platform for a regional public-sector organization in South West Ethiopia, with a strict role hierarchy across administrative levels from region down to kebele. I built the frontend and backend end to end, and its delivery earned a Certificate of Recognition (May 2026). Access is restricted to authorized users, so the system is not publicly linked.",
+      "A live membership and internal-operations platform for a regional political party office in South West Ethiopia, with a strict role hierarchy across administrative levels from region down to kebele. I built the frontend and backend end to end, and its delivery earned a Certificate of Recognition (May 2026). Access is restricted to authorized users, so the system is not publicly linked.",
     technologies: [
       "TypeScript",
       "React.js",
@@ -224,7 +224,8 @@ export const projectData: Project[] = [
       "Dashboard statistics, global search, in-app notifications, an audit log and a built-in user manual",
       "English and Amharic interface",
     ],
-    category: "public-sector",
+    category: "client",
+    restricted: true,
     company: "Baro Technologies",
     period: "Dec 2025 – May 2026",
     status: "Live · Restricted access",
@@ -237,10 +238,10 @@ export const projectData: Project[] = [
       summary: {
         role: "Senior Full-Stack Engineer, from requirements gathering and the proposal through to deployment.",
         outcome:
-          "Live for a regional public-sector organization, with 18 roles across a region-to-kebele hierarchy. Certificate of Recognition, May 2026.",
+          "Live for a regional political party office, with 18 roles across a region-to-kebele hierarchy. Certificate of Recognition, May 2026.",
       },
       problem:
-        "A regional public-sector organization in South West Ethiopia needed a secure platform to manage its members, reports, tasks, finances and staff across its chain of offices.",
+        "A regional political party office in South West Ethiopia needed a secure platform to manage its members, reports, tasks, finances and staff across its chain of offices.",
       problemDetail:
         "Every action had to respect who you are, where you sit in the region, zone, woreda and kebele hierarchy, and which department you belong to. Sensitive personal data had to stay protected without making it unsearchable.",
       visualCaption: {
@@ -951,3 +952,14 @@ export const projectData: Project[] = [
 export const projectsById = Object.fromEntries(
   projectData.map((p) => [p.id, p]),
 ) as Record<string, Project>;
+
+/**
+ * Projects that were delivered: everything except work that hasn't launched,
+ * technical assessments and academic projects.
+ */
+export function isDelivered(project: Pick<Project, "status" | "category">) {
+  return project.status !== "Pre-launch" && project.category !== "assessment" && project.category !== "academic";
+}
+
+/** Shown as "Projects Delivered" on the home page. */
+export const deliveredProjectCount = projectData.filter(isDelivered).length;

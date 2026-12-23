@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Container, PageHeader, ResumeButton } from "@/components/site/primitives";
 import { generalData } from "@/lib/generalData";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   const { contact, socials, availability } = generalData;

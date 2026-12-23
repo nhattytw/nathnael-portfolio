@@ -7,7 +7,7 @@ import { isReferenceLive, projectLiveCheck } from "@/lib/utils";
 
 export const revalidate = 900; // Revalidate every 15 minutes
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = { title: "Work", alternates: { canonical: "/projects" } };
 
 export default function ProjectsPage() {
   // Live checks stream in per project, so a slow site never blocks the page.
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
         eyebrow={`Work · ${projectData.length} projects since 2021`}
         title={
           <>
-            Things I&apos;ve <em className="text-primary">shipped</em>
+            Things I&apos;ve <em className="text-primary">built</em>
           </>
         }
         lead="Three systems written up in depth, then everything else in one index, some with write-ups of their own. Status dots are real: each public site is checked every 15 minutes."
