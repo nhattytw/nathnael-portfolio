@@ -142,8 +142,8 @@ export function Toolkit({ core = false }: { core?: boolean }) {
                       <SkillIcon name={s.icon} />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate font-semibold leading-snug">{s.name}</p>
-                      <p className="truncate text-sm text-muted-foreground">{s.detail}</p>
+                      <p className="font-semibold leading-snug">{s.name}</p>
+                      <p className="text-sm leading-snug text-muted-foreground">{s.detail}</p>
                     </div>
                   </li>
                 ))}
