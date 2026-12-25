@@ -138,7 +138,7 @@ export const projectData: Project[] = [
       "Co-designed the cross-module data flows and shared API structures that keep modules interoperable",
       "Row-level security that scopes every company's data to that company",
       "AI analysis of the CRM, Inventory and Trade overviews with Google Gemini",
-      "Documenso e-signature and Traccar GPS tracking integrations",
+      "Worked with a partner on the Documenso e-signature integration",
       "Contributed to Fleet Management alongside a partner engineering team",
     ],
     category: "founding",
