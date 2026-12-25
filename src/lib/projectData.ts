@@ -129,7 +129,6 @@ export const projectData: Project[] = [
       "Vitest",
       "Google Gemini",
       "Documenso",
-      "Traccar",
       "Vercel",
     ],
     highlights: [
